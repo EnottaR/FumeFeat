@@ -1,0 +1,28 @@
+[package]
+name = "fumefeat"
+version = "0.1.0"
+edition = "2024"
+description = "FumeFeat: Steam achievement manager, a Rust rewrite of gibbed/SteamAchievementManager"
+license = "MIT"
+rust-version = "1.95"
+
+[dependencies]
+chrono = { version = "0.4.46", default-features = false, features = ["clock"] }
+eframe = { version = "0.38", default-features = false, features = ["default_fonts", "glow", "wayland", "x11"] }
+egui = { version = "0.38", default-features = false, features = ["monochrome_emoji_fonts"] }
+image = { version = "0.25.10", default-features = false, features = ["png", "jpeg"] }
+libloading = "0.9"
+roxmltree = "0.21.3"
+ureq = "2"
+
+[build-dependencies]
+winresource = "0.1"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(fumefeat_check_windows)"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
